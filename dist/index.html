@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NanoLab · Symulator Arduino Nano</title>
+<meta name="description" content="Zbuduj układ z Arduino Nano, napisz szkic i obserwuj działanie LED, ADC, GPIO, UART, czujników I²C i 1-Wire oraz LCD 16×2.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg id="resources" aria-hidden="true" width="0" height="0"></svg>
+<header>
+ <div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#087f72"/><path d="M6 22h6V11h11v11h7" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="27.5" r="1.7" fill="#69ecd4"/></svg><strong>Nano<span>Lab</span></strong></div>
+ <i class="sep"></i>
+ <div class="rel">
+ <button id="project" class="plain" aria-haspopup="true" title="Menu projektu"><i data-icon="folder"></i><span id="title"></span><i data-icon="down"></i></button>
+ <div class="menu" id="filemenu" hidden>
+  <button id="new"><i data-icon="plus"></i>Nowy projekt</button>
+  <button id="rename"><i data-icon="edit"></i>Zmień nazwę</button>
+  <button id="load"><i data-icon="folder"></i>Otwórz projekt lub szkic</button>
+  <button id="save"><i data-icon="save"></i>Zapisz projekt (.json)</button>
+  <button id="ino"><i data-icon="download"></i>Pobierz szkic (.ino)</button>
+  <hr><button id="examples"><i data-icon="code"></i>Przykłady</button>
+  <button id="recent" hidden><i data-icon="clock"></i>Wznów ostatni projekt</button>
+  <small id="saveNote">Ostatnie zmiany są zapisywane lokalnie.</small>
+ </div></div>
+ <div class="grow"></div>
+ <div id="files">
+  <button class="plain" data-file="new" title="Nowy projekt" aria-label="Nowy projekt"><i data-icon="plus"></i><span>Nowy</span></button>
+  <button class="plain" data-file="load" title="Otwórz projekt lub szkic" aria-label="Otwórz"><i data-icon="folder"></i><span>Otwórz</span></button>
+  <button class="plain" data-file="save" title="Zapisz projekt (Ctrl + S)" aria-label="Zapisz"><i data-icon="save"></i><span>Zapisz</span></button>
+ </div>
+ <button class="plain square" id="help" title="Pomoc i dokumentacja" aria-label="Pomoc i dokumentacja"><i data-icon="help"></i></button>
+ <i class="sep end"></i>
+ <button id="check" title="Sprawdź szkic (Ctrl + Enter)"><i data-icon="ok"></i>Kompiluj</button>
+ <button id="run" class="primary" title="Uruchom lub zatrzymaj (Ctrl + Shift + Enter)"><i data-icon="play"></i>Uruchom</button>
+</header>
+<main>
+ <section class="panel circuitPanel" id="circuit">
+  <div class="bar">
+   <h2><i data-icon="cpu"></i>Układ</h2><span class="tag">Arduino Nano</span>
+   <div class="grow"></div>
+   <button id="undo" class="plain square" title="Cofnij zmianę układu" aria-label="Cofnij"><i data-icon="undo"></i></button>
+   <button id="redo" class="plain square" title="Ponów zmianę układu" aria-label="Ponów"><i data-icon="redo"></i></button>
+   <i class="sep"></i>
+   <button id="clear" class="plain square" title="Wyczyść układ" aria-label="Wyczyść układ"><i data-icon="trash"></i></button>
+   <button data-full="circuit" class="plain square" title="Powiększ panel" aria-label="Powiększ panel układu"><i data-icon="full"></i></button>
+  </div>
+  <div id="canvas">
+   <svg id="scene" xmlns="http://www.w3.org/2000/svg" aria-label="Pole montażowe"><g id="drawing"></g></svg>
+   <div id="simstate"><span id="state">Zatrzymano</span><span id="time">00:00.0</span><button class="plain square" id="pause" title="Wstrzymaj lub wznów" aria-label="Wstrzymaj lub wznów" hidden><i data-icon="pause"></i></button></div>
+   <div id="zoom">
+    <button class="plain square" id="minus" title="Pomniejsz" aria-label="Pomniejsz"><i data-icon="minus"></i></button>
+    <button class="plain" id="zoomVal" title="Przywróć powiększenie">100%</button>
+    <button class="plain square" id="plus" title="Powiększ" aria-label="Powiększ"><i data-icon="plus"></i></button><i class="sep"></i>
+    <button class="plain square" id="fit" title="Dopasuj układ" aria-label="Dopasuj układ"><i data-icon="fit"></i></button>
+   </div>
+   <span id="wiring"><i data-icon="mouse"></i><span>Połącz piny kliknięciem lub przeciągnięciem</span></span>
+   <div id="tooltip" hidden></div>
+   <div id="inspector" hidden></div>
+   <button id="warning" hidden></button>
+   <div id="meter" hidden></div>
+  </div>
+  <div class="tray">
+   <div class="trayTop"><div class="group" role="group" aria-label="Grupa elementów"><button id="basic" aria-pressed="true">Podstawowe</button><button id="modules" aria-pressed="false">I²C, 1-Wire i DHT11</button></div><span>Kliknij lub przeciągnij na układ</span></div>
+   <div id="parts"></div>
+  </div>
+ </section>
+ <div id="right">
+  <section class="panel codePanel" id="editorPanel">
+   <div class="bar">
+    <h2><i data-icon="code"></i>Edytor kodu</h2>
+    <span class="file">sketch.ino</span>
+    <div class="grow"></div>
+    <button class="plain" id="libraries" aria-label="Biblioteki" title="Biblioteki i nagłówki"><i data-icon="book"></i><span>Biblioteki</span></button>
+    <div class="rel"><button id="font" class="plain square" title="Rozmiar tekstu" aria-label="Rozmiar tekstu"><i data-icon="text"></i></button>
+    <div class="menu" id="fontmenu" hidden><button data-font="13">Mały · 13 px</button><button data-font="15">Zwykły · 15 px</button><button data-font="18">Duży · 18 px</button><button data-font="21">Do projekcji · 21 px</button></div></div>
+    <button class="plain square" id="format" title="Uporządkuj wcięcia" aria-label="Uporządkuj wcięcia"><i data-icon="lines"></i></button>
+    <button class="plain square" data-full="editorPanel" title="Powiększ panel" aria-label="Powiększ panel edytora"><i data-icon="full"></i></button>
+   </div>
+   <div id="edit">
+    <div id="nums"></div><div id="view"><div id="activeLine"></div><pre id="syntax"></pre></div>
+    <textarea id="code" spellcheck="false" wrap="off" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="Kod Arduino"></textarea>
+   </div>
+   <div id="editorFooter"><button class="plain" id="checkState"></button><span id="pos">Wiersz 1, kol. 1</span></div>
+  </section>
+  <div id="divider" title="Zmień wysokość monitora"></div>
+  <section class="panel serialPanel" id="serialPanel">
+   <div class="bar">
+    <button class="tab selected" id="serialTab"><i data-icon="term"></i>Monitor portu</button>
+    <button class="tab" id="pinTab">Piny</button>
+    <button class="tab" id="logTab">Kompilacja</button>
+    <div class="grow"></div>
+    <button class="plain square" id="erase" title="Wyczyść widok" aria-label="Wyczyść widok"><i data-icon="trash"></i></button>
+    <button class="plain square" data-full="serialPanel" title="Powiększ panel" aria-label="Powiększ panel monitora"><i data-icon="full"></i></button>
+   </div>
+   <div id="term" tabindex="0"><div id="empty">Uruchom symulację, aby zobaczyć dane.</div><div id="out"></div></div>
+   <form id="send">
+    <select id="baud" aria-label="Prędkość transmisji" title="Prędkość w bodach"></select>
+    <select id="ending" aria-label="Zakończenie wiersza" title="Zakończenie wiersza"><option value="none">Bez zakończenia</option><option value="lf">Nowa linia (LF)</option><option value="cr">Powrót (CR)</option><option value="both">CR + LF</option></select>
+    <input id="input" type="text" placeholder="Wpisz wiadomość…" autocomplete="off" aria-label="Wiadomość do Arduino">
+    <button class="primary square" type="submit" title="Wyślij do Arduino (Enter)" aria-label="Wyślij"><i data-icon="send"></i></button>
+   </form>
+   <div id="log" hidden></div>
+   <div id="pinPanel" hidden>
+    <div id="pinStatus"></div>
+    <table aria-label="Podgląd pinów"><thead><tr><th>Pin</th><th>Tryb</th><th>Stan</th><th>Napięcie</th><th>ADC</th></tr></thead><tbody id="pinRows"></tbody></table>
+   </div>
+  </section>
+ </div>
+</main>
+<dialog id="dialog"><div id="modalHeader"><h2 id="modalTitle"></h2><button id="close" class="plain square" aria-label="Zamknij"><i data-icon="close"></i></button></div><div id="modalBody"></div></dialog>
+<input id="importer" type="file" accept=".json,.ino,.txt" hidden>
+<div id="toast" role="status" hidden></div>
+<script src="buses.js"></script>
+<script src="compiler.js"></script>
+<script src="hardware.js"></script>
+<script src="projects.js"></script>
+<script src="art.js"></script>
+<script src="module-art.js"></script>
+<script src="circuit.js"></script>
+<script src="ui.js"></script>
+</body></html>

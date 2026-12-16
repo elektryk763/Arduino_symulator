@@ -1,0 +1,54 @@
+{
+  "title": "Termometr DS18B20",
+  "code": "#include <OneWire.h>\n#include <DallasTemperature.h>\n#define ONE_WIRE_BUS 2\n\nOneWire oneWire(ONE_WIRE_BUS);\nDallasTemperature sensors(&oneWire);\n\nvoid setup() {\n  Serial.begin(9600);\n  sensors.begin();\n}\n\nvoid loop() {\n  sensors.requestTemperatures();\n  float t = sensors.getTempCByIndex(0);\n  if (t == DEVICE_DISCONNECTED_C) {\n    Serial.println(\"Brak DS18B20\");\n  } else {\n    Serial.print(t, 2);\n    Serial.println(\" C\");\n  }\n  delay(250);\n}",
+  "board": {
+    "x": 360,
+    "y": 356
+  },
+  "parts": [
+    {
+      "id": "s1",
+      "kind": "ds",
+      "x": 400,
+      "y": 97,
+      "temp": 23.5,
+      "pullup": 0
+    },
+    {
+      "id": "r1",
+      "kind": "res",
+      "x": 553,
+      "y": 163,
+      "ohms": 4700
+    }
+  ],
+  "wires": [
+    {
+      "a": "s1.GND",
+      "b": "n.GND",
+      "color": "#344255"
+    },
+    {
+      "a": "s1.DQ",
+      "b": "n.D2",
+      "color": "#119769"
+    },
+    {
+      "a": "s1.DQ",
+      "b": "r1.1",
+      "color": "#119769"
+    },
+    {
+      "a": "r1.2",
+      "b": "s1.VDD",
+      "color": "#e44a52"
+    },
+    {
+      "a": "r1.2",
+      "b": "n.5V",
+      "color": "#e44a52"
+    }
+  ],
+  "baud": 9600,
+  "ending": "none"
+}

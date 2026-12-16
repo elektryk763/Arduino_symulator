@@ -1,0 +1,33 @@
+NanoLab | Symulator Arduino Nano
+
+Otwórz NanoLab.html w przeglądarce z włączonym JavaScriptem. Cały symulator działa lokalnie i nie wymaga instalacji.
+
+Układ i program
+Po otwarciu widzisz płytkę Arduino Nano i pusty szkic z funkcjami setup() i loop(). Elementy z dolnej palety można dodawać kliknięciem lub przeciągnięciem. Połącz piny dwoma kliknięciami albo przeciągnij przewód. Kliknięcie przewodu pozwala zmienić jego kolor lub go usunąć. Kliknięcie obudowy otwiera ustawienia elementu. Środek przycisku reaguje na wciśnięcie i puszczenie.
+
+Symulacja
+Kompiluj sprawdza kod. Uruchom włącza zasilanie i rozpoczyna symulację. W trakcie działania układu można zmieniać ustawienia elementów. Zakładka Piny pokazuje stany GPIO, napięcia i odczyty ADC. Monitor portu obsługuje nadawanie i odbieranie danych UART. Zmiana kodu zatrzymuje program.
+
+I²C, 1-Wire i DHT11
+W dolnej palecie wybierz „I²C, 1-Wire i DHT11”. DHT11 korzysta z własnego protokołu na jednej linii danych. W przykładzie pin S jest podłączony do D2. W symulatorze BH1750, BME280 i LCD mają linie SDA na A4 i SCL na A5. Moduły mogą korzystać ze wspólnych linii przy różnych adresach. Adres zmienisz, klikając obudowę. Modele zakładają płytki z podciąganiem i dopasowaniem poziomów. Przed podłączeniem fizycznego modułu sprawdź jego dokumentację i napięcie zasilania.
+
+Kliknij nazwę projektu i wybierz Przykłady → Stacja pomiarowa. Uruchom program i kliknij czujnik, aby zmienić warunki. Odczyty BH1750 (lx) oraz BME280 (°C, %, hPa) trafiają na LCD 16×2 z konwerterem PCF8574 i do monitora portu. W przykładzie Stacja z dwoma termometrami do układu dochodzi DS18B20 na D2 z wbudowanym rezystorem. W przykładzie Skaner I²C program wykrywa adresy podłączonych modułów.
+
+W przykładzie Termometr DS18B20 przewód DQ jest podłączony do D2 i przez rezystor 4,7 kΩ do VDD. Możesz użyć innego GPIO po zmianie szkicu i przewodu. Kilka czujników może współdzielić linię DQ. Po zmianie adresu urządzenia lub okablowania uruchom program ponownie.
+
+Biblioteki
+Wpisz #include na początku szkicu lub użyj przycisku Biblioteki w edytorze. Nagłówki można dodawać bez zmiany układu. Opcja Przykład wczytuje także okablowanie. W symulatorze wszystko działa offline.
+
+BH1750       Wire.h, BH1750.h
+BME280       Wire.h, Adafruit_Sensor.h, Adafruit_BME280.h
+DS18B20      OneWire.h, DallasTemperature.h
+LCD 16×2     Wire.h, LiquidCrystal_I2C.h
+DHT11        DHT.h
+
+NanoLab modeluje wybrane funkcje tych bibliotek. Nie instaluje dodatkowych bibliotek C++ z plików ZIP. W Arduino IDE do pracy ze sprzętem potrzebujesz odpowiednich bibliotek i ich zależności.
+
+Pliki
+Zapisz pobiera projekt JSON zawierający cały układ i program. Otwórz wczytuje projekt lub szkic .ino. Kliknięcie nazwy projektu otwiera menu, z którego można pobrać sam kod .ino, wznowić lokalnie zapamiętany projekt lub wybrać jeden z działających przykładów. Folder Przyklady zawiera również ich osobne pliki. Na współdzielonym komputerze inni użytkownicy tej samej przeglądarki mogą mieć dostęp do zapisanego lokalnie projektu.
+
+Zakres
+NanoLab wykonuje podzbiór Arduino C++ i upraszcza zjawiska elektryczne, transmisję danych oraz czas wykonania. Szczegóły znajdują się w Pomocy. Przed wgraniem na płytkę skompiluj szkic w Arduino IDE. Kod dla DHT11 używa interfejsu biblioteki DHT firmy Adafruit.

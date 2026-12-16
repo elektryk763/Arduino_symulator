@@ -1,0 +1,41 @@
+{
+  "title": "Wyświetlacz LCD 16×2",
+  "code": "#include <Wire.h>\n#include <LiquidCrystal_I2C.h>\n\nLiquidCrystal_I2C lcd(0x27, 16, 2);\n\nvoid setup() {\n  lcd.init();\n  lcd.backlight();\n  lcd.setCursor(0, 0);\n  lcd.print(\"Arduino Nano\");\n}\n\nvoid loop() {\n  lcd.setCursor(0, 1);\n  lcd.print(\"Czas: \");\n  lcd.print(millis() / 1000);\n  lcd.print(\" s \");\n  delay(200);\n}",
+  "board": {
+    "x": 360,
+    "y": 145
+  },
+  "parts": [
+    {
+      "id": "v1",
+      "kind": "lcd",
+      "x": 396,
+      "y": 396,
+      "address": 39
+    }
+  ],
+  "wires": [
+    {
+      "a": "n.A4",
+      "b": "v1.SDA",
+      "color": "#119769"
+    },
+    {
+      "a": "n.A5",
+      "b": "v1.SCL",
+      "color": "#327de0"
+    },
+    {
+      "a": "n.5V",
+      "b": "v1.VCC",
+      "color": "#e44a52"
+    },
+    {
+      "a": "n.GND2",
+      "b": "v1.GND",
+      "color": "#344255"
+    }
+  ],
+  "baud": 9600,
+  "ending": "none"
+}

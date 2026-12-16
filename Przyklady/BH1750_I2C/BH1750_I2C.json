@@ -1,0 +1,42 @@
+{
+  "title": "Światłomierz BH1750",
+  "code": "#include <Wire.h>\n#include <BH1750.h>\n\nBH1750 lightMeter;\n\nvoid setup() {\n  Serial.begin(9600);\n  Wire.begin();\n  lightMeter.begin();\n}\n\nvoid loop() {\n  float lux = lightMeter.readLightLevel();\n  Serial.print(lux, 1);\n  Serial.println(\" lx\");\n  delay(500);\n}",
+  "board": {
+    "x": 360,
+    "y": 145
+  },
+  "parts": [
+    {
+      "id": "u1",
+      "kind": "bh",
+      "x": 417,
+      "y": 387,
+      "lux": 350,
+      "address": 35
+    }
+  ],
+  "wires": [
+    {
+      "a": "n.A4",
+      "b": "u1.SDA",
+      "color": "#119769"
+    },
+    {
+      "a": "n.A5",
+      "b": "u1.SCL",
+      "color": "#327de0"
+    },
+    {
+      "a": "n.5V",
+      "b": "u1.VCC",
+      "color": "#e44a52"
+    },
+    {
+      "a": "n.GND2",
+      "b": "u1.GND",
+      "color": "#344255"
+    }
+  ],
+  "baud": 9600,
+  "ending": "none"
+}

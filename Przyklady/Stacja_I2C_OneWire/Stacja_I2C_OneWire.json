@@ -1,0 +1,122 @@
+{
+  "title": "Stacja z dwoma termometrami",
+  "code": "#include <Wire.h>\n#include <BH1750.h>\n#include <Adafruit_Sensor.h>\n#include <Adafruit_BME280.h>\n#include <LiquidCrystal_I2C.h>\n#include <OneWire.h>\n#include <DallasTemperature.h>\n\nBH1750 light;\nAdafruit_BME280 bme;\nLiquidCrystal_I2C lcd(0x27, 16, 2);\nOneWire oneWire(2);\nDallasTemperature ds(&oneWire);\n\nvoid setup() {\n  Serial.begin(9600);\n  Wire.begin();\n  light.begin();\n  bme.begin(0x76);\n  ds.begin();\n  lcd.init();\n  lcd.backlight();\n}\n\nvoid loop() {\n  ds.requestTemperatures();\n  float t1 = bme.readTemperature();\n  float t2 = ds.getTempCByIndex(0);\n  float h = bme.readHumidity();\n  float p = bme.readPressure() / 100.0;\n  float lux = light.readLightLevel();\n\n  lcd.clear();\n  lcd.setCursor(0, 0);\n  lcd.print(\"BME \");\n  lcd.print(t1, 1);\n  lcd.write(223);\n  lcd.print(\"C\");\n  lcd.setCursor(12, 0);\n  lcd.print(h, 0);\n  lcd.print(\"%\");\n  lcd.setCursor(0, 1);\n  lcd.print(\"DS \");\n  if (t2 == DEVICE_DISCONNECTED_C) {\n    lcd.print(\"--\");\n  } else {\n    lcd.print(t2, 1);\n    lcd.write(223);\n  }\n  lcd.setCursor(9, 1);\n  lcd.print(lux, 0);\n  lcd.print(\"lx\");\n\n  Serial.print(\"BME \");\n  Serial.print(t1, 1);\n  Serial.print(\" C, DS \");\n  Serial.print(t2, 2);\n  Serial.print(\" C, \");\n  Serial.print(h, 0);\n  Serial.print(\" %, \");\n  Serial.print(p, 1);\n  Serial.print(\" hPa, \");\n  Serial.print(lux, 0);\n  Serial.println(\" lx\");\n  delay(250);\n}",
+  "board": {
+    "x": 360,
+    "y": 145
+  },
+  "parts": [
+    {
+      "id": "u1",
+      "kind": "bh",
+      "x": 117,
+      "y": 396,
+      "lux": 350,
+      "address": 35
+    },
+    {
+      "id": "m1",
+      "kind": "bme",
+      "x": 288,
+      "y": 396,
+      "temp": 22.5,
+      "hum": 52,
+      "pressure": 1013.2,
+      "address": 118
+    },
+    {
+      "id": "v1",
+      "kind": "lcd",
+      "x": 558,
+      "y": 409,
+      "address": 39
+    },
+    {
+      "id": "s1",
+      "kind": "ds",
+      "x": 400,
+      "y": -100,
+      "temp": 23.5,
+      "pullup": 1
+    }
+  ],
+  "wires": [
+    {
+      "a": "n.A4",
+      "b": "u1.SDA",
+      "color": "#119769"
+    },
+    {
+      "a": "n.A5",
+      "b": "u1.SCL",
+      "color": "#327de0"
+    },
+    {
+      "a": "n.5V",
+      "b": "u1.VCC",
+      "color": "#e44a52"
+    },
+    {
+      "a": "n.GND2",
+      "b": "u1.GND",
+      "color": "#344255"
+    },
+    {
+      "a": "n.A4",
+      "b": "m1.SDA",
+      "color": "#119769"
+    },
+    {
+      "a": "n.A5",
+      "b": "m1.SCL",
+      "color": "#327de0"
+    },
+    {
+      "a": "n.5V",
+      "b": "m1.VCC",
+      "color": "#e44a52"
+    },
+    {
+      "a": "n.GND2",
+      "b": "m1.GND",
+      "color": "#344255"
+    },
+    {
+      "a": "n.A4",
+      "b": "v1.SDA",
+      "color": "#119769"
+    },
+    {
+      "a": "n.A5",
+      "b": "v1.SCL",
+      "color": "#327de0"
+    },
+    {
+      "a": "n.5V",
+      "b": "v1.VCC",
+      "color": "#e44a52"
+    },
+    {
+      "a": "n.GND2",
+      "b": "v1.GND",
+      "color": "#344255"
+    },
+    {
+      "a": "s1.GND",
+      "b": "n.GND",
+      "color": "#344255"
+    },
+    {
+      "a": "s1.DQ",
+      "b": "n.D2",
+      "color": "#119769"
+    },
+    {
+      "a": "s1.VDD",
+      "b": "n.5V",
+      "color": "#e44a52"
+    }
+  ],
+  "baud": 9600,
+  "ending": "none"
+}

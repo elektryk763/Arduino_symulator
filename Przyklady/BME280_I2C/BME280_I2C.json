@@ -1,0 +1,44 @@
+{
+  "title": "Czujnik BME280",
+  "code": "#include <Wire.h>\n#include <Adafruit_Sensor.h>\n#include <Adafruit_BME280.h>\n\nAdafruit_BME280 bme;\n\nvoid setup() {\n  Serial.begin(9600);\n  Wire.begin();\n  if (!bme.begin(0x76)) {\n    Serial.println(\"Brak BME280\");\n  }\n}\n\nvoid loop() {\n  Serial.print(bme.readTemperature(), 1);\n  Serial.print(\" C   \");\n  Serial.print(bme.readHumidity(), 1);\n  Serial.print(\" %   \");\n  Serial.print(bme.readPressure() / 100.0, 1);\n  Serial.println(\" hPa\");\n  delay(1000);\n}",
+  "board": {
+    "x": 360,
+    "y": 145
+  },
+  "parts": [
+    {
+      "id": "m1",
+      "kind": "bme",
+      "x": 417,
+      "y": 387,
+      "temp": 22.5,
+      "hum": 52,
+      "pressure": 1013.2,
+      "address": 118
+    }
+  ],
+  "wires": [
+    {
+      "a": "n.A4",
+      "b": "m1.SDA",
+      "color": "#119769"
+    },
+    {
+      "a": "n.A5",
+      "b": "m1.SCL",
+      "color": "#327de0"
+    },
+    {
+      "a": "n.5V",
+      "b": "m1.VCC",
+      "color": "#e44a52"
+    },
+    {
+      "a": "n.GND2",
+      "b": "m1.GND",
+      "color": "#344255"
+    }
+  ],
+  "baud": 9600,
+  "ending": "none"
+}

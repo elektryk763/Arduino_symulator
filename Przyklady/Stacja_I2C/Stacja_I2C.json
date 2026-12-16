@@ -1,0 +1,99 @@
+{
+  "title": "Stacja pomiarowa",
+  "code": "#include <Wire.h>\n#include <BH1750.h>\n#include <Adafruit_Sensor.h>\n#include <Adafruit_BME280.h>\n#include <LiquidCrystal_I2C.h>\n\nBH1750 light;\nAdafruit_BME280 bme;\nLiquidCrystal_I2C lcd(0x27, 16, 2);\n\nvoid setup() {\n  Wire.begin();\n  Serial.begin(9600);\n  light.begin();\n  bme.begin(0x76);\n  lcd.init();\n  lcd.backlight();\n}\n\nvoid loop() {\n  float t = bme.readTemperature();\n  float h = bme.readHumidity();\n  float p = bme.readPressure() / 100.0;\n  float lux = light.readLightLevel();\n\n  lcd.clear();\n  lcd.setCursor(0, 0);\n  lcd.print(t, 1);\n  lcd.write(223);\n  lcd.print(\"C  \");\n  lcd.print(h, 0);\n  lcd.print(\"%\");\n  lcd.setCursor(0, 1);\n  lcd.print(lux, 0);\n  lcd.print(\"lx \");\n  lcd.print(p, 0);\n  lcd.print(\"hPa\");\n\n  Serial.print(t, 1);\n  Serial.print(\" C | \");\n  Serial.print(h, 0);\n  Serial.print(\" % | \");\n  Serial.print(lux, 0);\n  Serial.print(\" lx | \");\n  Serial.print(p, 1);\n  Serial.println(\" hPa\");\n  delay(500);\n}",
+  "board": {
+    "x": 360,
+    "y": 145
+  },
+  "parts": [
+    {
+      "id": "u1",
+      "kind": "bh",
+      "x": 117,
+      "y": 396,
+      "lux": 350,
+      "address": 35
+    },
+    {
+      "id": "m1",
+      "kind": "bme",
+      "x": 288,
+      "y": 396,
+      "temp": 22.5,
+      "hum": 52,
+      "pressure": 1013.2,
+      "address": 118
+    },
+    {
+      "id": "v1",
+      "kind": "lcd",
+      "x": 558,
+      "y": 409,
+      "address": 39
+    }
+  ],
+  "wires": [
+    {
+      "a": "n.A4",
+      "b": "u1.SDA",
+      "color": "#119769"
+    },
+    {
+      "a": "n.A5",
+      "b": "u1.SCL",
+      "color": "#327de0"
+    },
+    {
+      "a": "n.5V",
+      "b": "u1.VCC",
+      "color": "#e44a52"
+    },
+    {
+      "a": "n.GND2",
+      "b": "u1.GND",
+      "color": "#344255"
+    },
+    {
+      "a": "n.A4",
+      "b": "m1.SDA",
+      "color": "#119769"
+    },
+    {
+      "a": "n.A5",
+      "b": "m1.SCL",
+      "color": "#327de0"
+    },
+    {
+      "a": "n.5V",
+      "b": "m1.VCC",
+      "color": "#e44a52"
+    },
+    {
+      "a": "n.GND2",
+      "b": "m1.GND",
+      "color": "#344255"
+    },
+    {
+      "a": "n.A4",
+      "b": "v1.SDA",
+      "color": "#119769"
+    },
+    {
+      "a": "n.A5",
+      "b": "v1.SCL",
+      "color": "#327de0"
+    },
+    {
+      "a": "n.5V",
+      "b": "v1.VCC",
+      "color": "#e44a52"
+    },
+    {
+      "a": "n.GND2",
+      "b": "v1.GND",
+      "color": "#344255"
+    }
+  ],
+  "baud": 9600,
+  "ending": "none"
+}

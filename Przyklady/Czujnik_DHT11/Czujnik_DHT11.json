@@ -1,0 +1,37 @@
+{
+  "title": "Czujnik DHT11",
+  "code": "#include <DHT.h>\n#define DHTPIN 2\n#define DHTTYPE DHT11\nDHT dht(DHTPIN, DHTTYPE);\n\nvoid setup() {\n  Serial.begin(9600);\n  dht.begin();\n}\n\nvoid loop() {\n  float t = dht.readTemperature();\n  float h = dht.readHumidity();\n  if (isnan(t) || isnan(h)) {\n    Serial.println(\"Błąd pomiaru\");\n  } else {\n    Serial.print(t, 0);\n    Serial.print(\" °C   \");\n    Serial.print(h, 0);\n    Serial.println(\" %\");\n  }\n  delay(2000);\n}",
+  "board": {
+    "x": 360,
+    "y": 356
+  },
+  "parts": [
+    {
+      "id": "h1",
+      "kind": "dht",
+      "x": 416,
+      "y": 102,
+      "temp": 23,
+      "hum": 55
+    }
+  ],
+  "wires": [
+    {
+      "a": "h1.VCC",
+      "b": "n.5V",
+      "color": "#e44a52"
+    },
+    {
+      "a": "h1.DATA",
+      "b": "n.D2",
+      "color": "#119769"
+    },
+    {
+      "a": "h1.GND",
+      "b": "n.GND",
+      "color": "#344255"
+    }
+  ],
+  "baud": 9600,
+  "ending": "none"
+}

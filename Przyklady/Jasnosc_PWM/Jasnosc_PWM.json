@@ -1,0 +1,66 @@
+{
+  "title": "Regulacja jasności LED",
+  "code": "const int LED = 9;\n\nvoid setup() {\n  pinMode(LED, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int adc = analogRead(A0);\n  int pwm = map(adc, 0, 1023, 0, 255);\n  analogWrite(LED, pwm);\n  Serial.println(pwm);\n  delay(50);\n}",
+  "board": {
+    "x": 360,
+    "y": 231
+  },
+  "parts": [
+    {
+      "id": "r1",
+      "kind": "res",
+      "x": 294,
+      "y": 64,
+      "ohms": 220
+    },
+    {
+      "id": "l1",
+      "kind": "led",
+      "x": 424,
+      "y": 21,
+      "color": "red"
+    },
+    {
+      "id": "p1",
+      "kind": "pot",
+      "x": 360,
+      "y": 467,
+      "percent": 50,
+      "flip": true
+    }
+  ],
+  "wires": [
+    {
+      "a": "n.D9",
+      "b": "r1.1",
+      "color": "#119769"
+    },
+    {
+      "a": "r1.2",
+      "b": "l1.A",
+      "color": "#119769"
+    },
+    {
+      "a": "l1.K",
+      "b": "n.GND",
+      "color": "#344255"
+    },
+    {
+      "a": "n.5V",
+      "b": "p1.VCC",
+      "color": "#e44a52"
+    },
+    {
+      "a": "n.A0",
+      "b": "p1.SIG",
+      "color": "#119769"
+    },
+    {
+      "a": "n.GND2",
+      "b": "p1.GND",
+      "color": "#344255"
+    }
+  ],
+  "baud": 9600,
+  "ending": "none"
+}

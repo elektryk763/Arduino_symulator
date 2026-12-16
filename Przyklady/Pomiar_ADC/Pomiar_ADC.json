@@ -1,0 +1,37 @@
+{
+  "title": "Pomiar napięcia ADC",
+  "code": "const int WEJSCIE = A0;\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int adc = analogRead(WEJSCIE);\n  float napiecie = adc * 5.0 / 1023;\n\n  Serial.print(\"ADC = \");\n  Serial.print(adc);\n  Serial.print(\"   U = \");\n  Serial.print(napiecie, 2);\n  Serial.println(\" V\");\n  delay(250);\n}",
+  "board": {
+    "x": 360,
+    "y": 145
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "kind": "pot",
+      "x": 360,
+      "y": 371,
+      "percent": 50,
+      "flip": true
+    }
+  ],
+  "wires": [
+    {
+      "a": "n.5V",
+      "b": "p1.VCC",
+      "color": "#e44a52"
+    },
+    {
+      "a": "n.A0",
+      "b": "p1.SIG",
+      "color": "#119769"
+    },
+    {
+      "a": "n.GND2",
+      "b": "p1.GND",
+      "color": "#344255"
+    }
+  ],
+  "baud": 9600,
+  "ending": "none"
+}

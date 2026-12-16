@@ -1,0 +1,43 @@
+{
+  "title": "Migająca dioda LED",
+  "code": "const int LED = 9;\n\nvoid setup() {\n  pinMode(LED, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  digitalWrite(LED, HIGH);\n  Serial.println(\"LED włączona\");\n  delay(500);\n\n  digitalWrite(LED, LOW);\n  Serial.println(\"LED wyłączona\");\n  delay(500);\n}",
+  "board": {
+    "x": 360,
+    "y": 356
+  },
+  "parts": [
+    {
+      "id": "r1",
+      "kind": "res",
+      "x": 294,
+      "y": 148,
+      "ohms": 220
+    },
+    {
+      "id": "l1",
+      "kind": "led",
+      "x": 424,
+      "y": 105,
+      "color": "red"
+    }
+  ],
+  "wires": [
+    {
+      "a": "n.D9",
+      "b": "r1.1",
+      "color": "#119769"
+    },
+    {
+      "a": "r1.2",
+      "b": "l1.A",
+      "color": "#119769"
+    },
+    {
+      "a": "l1.K",
+      "b": "n.GND",
+      "color": "#344255"
+    }
+  ],
+  "baud": 9600,
+  "ending": "none"
+}

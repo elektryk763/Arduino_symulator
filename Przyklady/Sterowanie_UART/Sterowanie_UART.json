@@ -1,0 +1,43 @@
+{
+  "title": "Sterowanie LED przez UART",
+  "code": "const int LED = 9;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(LED, OUTPUT);\n  Serial.println(\"Wyślij 1 lub 0\");\n}\n\nvoid loop() {\n  if (Serial.available() > 0) {\n    char znak = Serial.read();\n    if (znak == '1') {\n      digitalWrite(LED, HIGH);\n      Serial.println(\"LED włączona\");\n    } else if (znak == '0') {\n      digitalWrite(LED, LOW);\n      Serial.println(\"LED wyłączona\");\n    } else {\n      Serial.println(\"Nieznany znak\");\n    }\n  }\n}",
+  "board": {
+    "x": 360,
+    "y": 356
+  },
+  "parts": [
+    {
+      "id": "r1",
+      "kind": "res",
+      "x": 294,
+      "y": 148,
+      "ohms": 220
+    },
+    {
+      "id": "l1",
+      "kind": "led",
+      "x": 424,
+      "y": 105,
+      "color": "red"
+    }
+  ],
+  "wires": [
+    {
+      "a": "n.D9",
+      "b": "r1.1",
+      "color": "#119769"
+    },
+    {
+      "a": "r1.2",
+      "b": "l1.A",
+      "color": "#119769"
+    },
+    {
+      "a": "l1.K",
+      "b": "n.GND",
+      "color": "#344255"
+    }
+  ],
+  "baud": 9600,
+  "ending": "none"
+}
